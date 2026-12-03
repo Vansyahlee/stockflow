@@ -1,0 +1,18 @@
+name: stockflow
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: stockflow
+      POSTGRES_USER: stockflow_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - stockflow_data:/var/lib/postgresql
+      - ./backend/migrations/postgre.sql:/docker-entrypoint-initdb.d/01-postgre.sql:ro
+      - ./backend/migrations/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+volumes:
+  stockflow_data:
