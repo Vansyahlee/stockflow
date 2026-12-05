@@ -1,1 +1,24 @@
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Go
+*.exe
+*.test
+
+# Logs
+*.log
+
+# Editor
+.vscode/
+.idea/
+
+# System
+.DS_Store
+Thumbs.db
